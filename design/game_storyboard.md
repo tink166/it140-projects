@@ -1,31 +1,28 @@
 # Project One Storyboard | Text-Based Adventure Game
 
-> Complete the `TODO:` prompts using your own game idea. This file is a graded
-> Project One deliverable and later becomes a reference for Project Two.
-
 ## Theme and Storyline
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+Aliens. Based on the sci/fi of the same name. In this version, Lt. Ripley has landed on LV426, which is where she starts. This room has no objects. She will have to recover 8 items hidden in 8 different rooms. There is a room, where the Alien Queen is located. You cannot enter that room without collecting all items first. 
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
-
+The story is set in space. The player has to navigate from room to room to collect items. All items are necessary to defeat the Alien Queen. The items are: a welding torch (cut through metal walls - useful when doors are locked), a motion tracker (detects movements - helps to know where a villain is), med kit (helps heal if injured), flashlight (lights the way in dark corners), pulse rifle (a weapon is a must to survive the Alien Queen), smart gun ( that should be enough fire power to stay alive), security card (no one wants to be trapped in a room when a monster is around), incinerator (it might seem excessive but a monster that has acid for blood requires a lot of weapons just to survive it). Once all the items have been collected, it is possible to defeat the Alien Queen, a monster that stands at least ten feet tall, a tail that cuts a human in half, and her blood is acid that burns through metal. 
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
+1. Start room: The Hangar Bay
+2. Room: The Main Airlock
+3. Room: Operations
+4. Room: Med Lab
+5. Room: Ventilation Shafts
+6. Room: Atmosphere Processor
+7. Room: Armory
+8. Room: Living Quarters
+9. Room: The Hive
+10. Room: The Egg Chamber
 
 Add more rooms if your design needs them.
 
@@ -34,12 +31,16 @@ Add more rooms if your design needs them.
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
+1. Item: None (Start Room)
+2. Item: Welding Torch
+3. Item: Motion Tracker
+4. Item: Medical Kit
+5. Item: Flashlight
+6. Item: Pulse Rifle
+7. Item: Smart Gun
+8. Item: Security Card
+9. Item: Incinetator
+10. Item: None (Villain Room)
 
 If you add rooms beyond the minimum, add an item for every additional room
 except the start room and villain room.
