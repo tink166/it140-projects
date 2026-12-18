@@ -11,23 +11,98 @@ START get_item
 
     # TODO 1: Identify the information the get-item process needs.
     # Consider the current room, item in that room, and player's inventory.
+FUNCTION get_item(required_item, current_room, rooms, inventory)
+    IF current_room has an "item" key THEN
+        SET room_item = rooms[current_room] ["item"]
+
+        IF (required_item) EQUALS (room_item) THEN
+            APPEND room_item to inventory
+            REMOVE "item" key from rooms[current_room]
+            OUTPUT room_item + "collected from" + current_room
+        ELSE
+            OUTPUT "There is no" + required_item + "in this room!"
+        END IF
+    ELSE
+        OUTPUT "This room is empty!"
+    END IF
+END FUNCTION
 
     # TODO 2: Prompt for and receive the player's get-item command.
+    INPUT Ask player "There is something in this room. Do you want to collect it?"
+    IF item is in the room THEN
+        ADD item to player's inventory
+        OUTPUT "You now have [item] in your inventory!"
+    ELSE
+        OUTPUT "There is nothing to collect in this room"
+    ENDIF
+END
 
     # TODO 3: Validate whether the requested item is available in the current
     # room. Show the decision clearly.
+    IF "item" EXISTS in rooms[current_room] THEN
+        SET item_is_valid = TRUE
+        PROCEED to add room_item to inventory and remove from room
+    ELSE
+        SET item_is_valid = FALSE
+        OUTPUT "There is no" + required_item + "in this room"
+    END IF
+ELSE
+    SET item_is_valid = FALSE
+    OUTPUT "This room is empty!"
+END IF
 
     # TODO 4: Describe what happens when the item request is valid.
     # Include the inventory update and player output.
+APPEND room_item to inventory
+DELETE "item" key from rooms[current_room]
+OUTPUT room_item + "collected!"
 
     # TODO 5: Describe what happens when the item request is invalid.
     # Include the output the player should receive.
+IF "item" is in the room but the name is not in inventory
+ELSE
+    OUTPUT "You cannot collect this item!"
+IF "item" is not in the room
+ELSE
+    OUTPUT "There is nothing to collect in this room!"
+END IF
 
     # TODO 6: Show how the process returns to or continues the larger gameplay
     # loop after the command is handled.
+SET game_active = TRUE
+# Main gameplay loop repeats intil win, loss, or exit
+WHILE game_active = TRUE DO
+    # Display current status
+    OUTPUT "You are in the" + current_room
+    OUTPUT"Inventory:" + inventory
+    IF "item" EISTS in rooms[current_room] THEN
+        OUTPUT "You found a " + ["item"] + "in the" rooms[current_room] 
+    END IF
+
+    # Prompt and receive command
+    PROMPT player for command
+    NORMALIZE command (trim whitespace)
+
+    # Handle command type
+    IF lowercase(command) EQUALS "exit" THEN
+    SET active_game = FALSE
+
+    ELSE IF lowercase(command) STARTS WITH "go" THEN
+    # Handle movement between rooms
+
+    ELSE IF lowercase(command) STARTS WITH "get" THEN
+        EXTRACT required_item (everything after "get")
+        CALL get_item(required_item, current_room, rooms, inventory)
+        // <-- Once get_item finishes, execution exits this IF-ELSE block
+        //     and automatically loops back to the top of the WHILE loop!
+
+    ELSE
+        OUTPUT "Invalid command!"
+    END IF
+END WHILE
 
 END get_item
 
 
 # References
-
+AI
